@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis pastelitos</title>
+  <style>
+    /*  Variables base (Tema Claro por defecto) */
+    :root {
+      --bg: #fff0f7;
+      --header-bg: #8b2b6f;
+      --header-text: pink;
+      --text: #c020c3;
+      --btn-bg: #db3490;
+      --btn-hover: #b92989;
+      --footer-bg: #bd2a65;
+      --footer-text: pink;
+    }
+
+    /* Tema Oscuro */
+    body.dark {
+      --bg: #2b0f28;
+      --header-bg: #4a0d3a;
+      --header-text: #ffd6f0;
+      --text: #f9b4f9;
+      --btn-bg: #8e2b80;
+      --btn-hover: #6d1d60;
+      --footer-bg: #3d0f2c;
+      --footer-text: #ffd6f0;
+    }
+
+    /* Tema Pastel */
+    body.pastel {
+      --bg: #fffaf5;
+      --header-bg: #f8d9e3;
+      --header-text: #6b2145;
+      --text: #7b3250;
+      --btn-bg: #f7a8b8;
+      --btn-hover: #f48ca2;
+      --footer-bg: #fddde6;
+      --footer-text: #6b2145;
+    }
+
+    /* Estilos generales */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav a {
+      margin: 0 10px;
+      color: var(--header-text);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /*  Contenedor principal con Grid */
+    main {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      padding: 20px;
+    }
+
+    section,
+    iframe,
+    video {
+      background: #ffffff20;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    button {
+      background: var(--btn-bg);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: var(--btn-hover);
+    }
+
+    footer {
+      margin-top: 30px;
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* Imágenes */
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    /* Formulario */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding: 20px;
+    }
+
+    form label {
+      text-align: left;
+      font-weight: bold;
+    }
+
+    form input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    form button {
+      background: var(--btn-bg);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    form button:hover {
+      background: var(--btn-hover);
+    }
+
+     /* Botón flotante WhatsApp */
+     .whatsapp {
+     position: fixed;
+     bottom: 20px;
+     right: 20px;
+     background: #25d366;
+     padding: 15px;
+     border-radius: 50%;
+     box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+     z-index: 1000;
+     transition: transform 0.3s;
+     }
+
+     .whatsapp img {
+     display: block;
+     }
+
+     .whatsapp:hover {
+     transform: scale(1.1);
+     background: #20b955;
+     }
+  </style>
+</head>
+
+<!-- Botón flotante WhatsApp -->
+<a href="https://wa.me/525570693400?text=Hola%20quiero%20informes%20sobre%20los%20pastelitos"
+   class="whatsapp" target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+       alt="WhatsApp" width="30" height="30">
+</a>
+
+<body>
+  <!-- Encabezado -->
+  <header>
+    <h1>La petite patisserie de Lore</h1>
+    <nav>
+      <a href="#Postres">Sobre mí pastelería</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#registro">Registro</a>
+    </nav>
+    <button id="themeBtn">Cambiar tema</button>
+  </header>
+
+  <!-- Contenido en grid -->
+  <main>
+    <!-- Sección Sobre mí -->
+    <section id="Postres">
+      <h2>Sobre mí</h2>
+      <p>Hola, me llamo Lorena. Esta es mi primera página web de pastelitos.</p>
+      <button onclick="alert('¡Hola Lore!')">Haz clic para saludar</button>
+    </section>
+
+    <!-- Video YouTube -->
+    <iframe width="100%" height="315"
+      src="https://www.youtube.com/embed/wD-g_Gyn2I4"
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen></iframe>
+
+    <!-- Sección contacto -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>Envíame un correo a: <strong>lorenamemije@gmail.com</strong></p>
+      <img src="img/pan.jpg" alt="panito">
+      <img src="img/cruffin.jpeg" alt="panitodos">
+    </section>
+
+    <!-- Video local -->
+    <video width="100%" autoplay loop muted controls>
+      <source src="img/video.m4v" type="video/mp4">
+      Tu navegador no soporta el video.
+    </video>
+
+    <!-- Google Maps -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3759.479997740887!2d-99.24116822571864!3d19.56392623647562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d21cfea169aefb%3A0x311d5de4a5f8e1ff!2sPetrel%2045%2C%20Vergel%20de%20Arboledas%2C%2052945%20Cdad.%20L%C3%B3pez%20Mateos%2C%20M%C3%A9x.!5e0!3m2!1ses!2smx!4v1758072645486!5m2!1ses!2smx"
+      width="100%" height="300" style="border:0;" allowfullscreen=""
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+    <!-- Sección Formulario -->
+    <section id="registro">
+      <h2>Registro</h2>
+      <form>
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required placeholder="Escribe tu nombre">
+
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" name="email" required placeholder="tucorreo@email.com">
+
+        <label for="password">Contraseña:</label>
+        <input type="password" id="password" name="password" required placeholder="Ingresa tu contraseña">
+
+        <button type="submit">Sign In</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Pie -->
+  <footer>
+    <p>© 2025 - Lorena</p>
+  </footer>
+
+  <!-- Script para cambiar tema -->
+  <script>
+    const btn = document.getElementById('themeBtn');
+    const themes = ["", "dark", "pastel"]; // "" = claro
+    let current = 0;
+
+    btn.addEventListener('click', () => {
+      document.body.classList.remove(themes[current]);
+      current = (current + 1) % themes.length;
+      if (themes[current]) {
+        document.body.classList.add(themes[current]);
+      }
+    });
+  
+
+  </script>
+</body>
+
+</html>
